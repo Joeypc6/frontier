@@ -18,6 +18,7 @@
 
 pub mod api;
 mod api_draw;
+mod outline;
 pub mod biomes;
 pub mod cave;
 pub mod colors;
@@ -1342,6 +1343,11 @@ impl Frontier {
                 bpp: cfg.blocks_per_pixel(),
             },
         };
+        if cfg.mod_markers {
+            if let Some(w) = &st.world {
+                api_draw::minimap_areas(draw, &w.dimension, &v, g, cfg.shape, k, [cx, cy]);
+            }
+        }
         // Marked blocks and things first, creatures over them, waypoints over those, then
         // the player over all.
         let names = names_now(&cfg);
@@ -1480,6 +1486,11 @@ impl Frontier {
             }
         }
         let cfg = config();
+        if cfg.mod_markers {
+            if let Some(world) = &st.world {
+                api_draw::world_map_areas(draw, &world.dimension, m, [w, h], mouse);
+            }
+        }
         // What the minimap shows, the same toggles.
         if cfg.mobs_world_map {
             let names = names_now(&cfg);

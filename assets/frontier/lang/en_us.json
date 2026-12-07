@@ -44,7 +44,7 @@
   "frontier.setting.death_waypoint": "Death Waypoint",
   "frontier.setting.death_waypoint.tooltip": "Mark where you last died. It clears itself when you get back there.",
   "frontier.setting.mod_markers": "Markers From Other Mods",
-  "frontier.setting.mod_markers.tooltip": "Show places other mods mark, on both maps and (with beacons or labels on) in the world.",
+  "frontier.setting.mod_markers.tooltip": "Show what other mods mark: places and areas on both maps, and places (with beacons or labels on) in the world.",
   "frontier.shape.square": "Square",
   "frontier.shape.round": "Round",
   "frontier.corner.top_right": "Top Right",

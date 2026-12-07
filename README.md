@@ -175,6 +175,12 @@ From Other Mods** turns them all off.
 They are not waypoints: kept in memory only, never saved, not in the waypoint list, and dropped
 when the player leaves the server or world (set them again on the next join). Client side.
 
+A mod can also outline an **area**, a set of chunks (a claim or a territory, say): its border
+(holes included) on both maps, with a faint fill and a label at its middle on the world map if
+asked. Areas are kept and switched off as markers are. Each counts as one marker toward the
+limits (256 a mod, 2048 in all), and its chunks toward their own: 4096 a mod, 16384 in all. An
+area that doesn't fit is left out whole.
+
 Make Frontier an optional dependency in your `sunrise-mod.toml` (not in `Cargo.toml`):
 
 ```toml
@@ -194,6 +200,14 @@ mod_api::if_installed!(host, frontier, {
             .color(0x3AB3DA)
             .icon(MarkerIcon::Letter('T')),
     ]);
+    // Chunk coordinates, `[x, z]`. `replace_areas`, `remove_area` and `clear` go with it.
+    frontier::api::set_area(
+        "my_mod",
+        frontier::api::Area::chunks("town-1", "minecraft:overworld", vec![[7, -22], [8, -22]])
+            .color(0x3AB3DA)
+            .fill(true)
+            .label("Town"),
+    );
 });
 ```
 
