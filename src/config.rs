@@ -35,6 +35,8 @@ pub const KEY_BEACONS: &str = "beacons";
 pub const KEY_LABELS: &str = "labels";
 pub const KEY_LABEL_RANGE: &str = "label_range";
 pub const KEY_DEATH: &str = "death_waypoint";
+// Markers other mods add through `crate::api` (on at first).
+pub const KEY_MOD_MARKERS: &str = "mod_markers";
 // Map
 pub const KEY_SLOPES: &str = "slopes";
 // Creatures
@@ -255,6 +257,8 @@ pub struct Config {
     pub map_menu: bool,
     /// *Teleport here* in the world map's menu, in Creative or Spectator with `/tp` allowed.
     pub map_teleport: bool,
+    /// Markers other mods add, on both maps and in the world.
+    pub mod_markers: bool,
 }
 
 impl Default for Config {
@@ -298,6 +302,7 @@ impl Default for Config {
             map_compass: true,
             map_menu: true,
             map_teleport: true,
+            mod_markers: true,
         }
     }
 }

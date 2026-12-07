@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- A marker API for other mods (`frontier::api`): places with a label, colour, shape and optional
+  expiry on the minimap, the world map and in the world, kept in memory only and apart from the
+  player's waypoints. **Markers From Other Mods** (on at first) turns them off.
+
 ## 1.0.1 (2026-11-20)
 
 - The minimap starts at 64 GUI pixels wide (it was 112), still one block a map pixel, so it

@@ -20,7 +20,7 @@ const TITLE: &str = "Frontier";
 /// Tabs: a label and the setting keys under it. Keys not listed go under the first tab.
 const TABS: &[(&str, &[&str])] = &[
     ("Minimap", &["minimap", "minimap_shape", "corner", "size", "zoom", "rotate", "minimap_frame", "compass", "coordinates", "biome", "day_night", "slopes", "cave_mode", "hide_with_f3", "accent"]),
-    ("Waypoints", &["minimap_waypoints", "beacons", "labels", "label_range", "death_waypoint"]),
+    ("Waypoints", &["minimap_waypoints", "beacons", "labels", "label_range", "death_waypoint", "mod_markers"]),
     ("Radar", &["mobs", "mobs_hostile", "mobs_passive", "mobs_players", "mobs_range", "mobs_height_fade", "mobs_world_map", "mobs_villagers", "dot_style", "dot_names", "player_names"]),
     ("World map", &["items", "objects", "storage", "decor", "sharp_maps", "map_compass", "map_menu", "map_teleport"]),
 ];
